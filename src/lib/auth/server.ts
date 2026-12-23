@@ -1,12 +1,15 @@
 import { betterAuth } from "better-auth";
 import { bearer } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
+import { randomBytes } from "node:crypto";
 import { Pool } from "pg";
 import { PostgresDialect } from "kysely";
 import { dbSource, getPglite } from "../db";
 import { pgliteDialect } from "./pglite-dialect";
 
-const secret = process.env.BETTER_AUTH_SECRET || "currentx-development-secret-change-me";
+// Production must provide BETTER_AUTH_SECRET. The random fallback keeps local
+// development usable without placing a reusable session secret in the repo.
+const secret = process.env.BETTER_AUTH_SECRET || randomBytes(32).toString("hex");
 const baseURL = process.env.BETTER_AUTH_URL || process.env.VITE_APP_URL || undefined;
 const database = dbSource === "neon"
   ? new PostgresDialect({ pool: new Pool({ connectionString: process.env.DATABASE_URL }) })

@@ -1,4 +1,35 @@
-node_modules
+node_modules/
+
+# Environment files and local secrets
 .env
 .env.*
 !.env.example
+
+# Build and deployment output
+dist/
+build/
+.output/
+.vercel/output/
+
+# Framework and tool caches
+.tanstack/tmp/
+.cache/
+.turbo/
+.vite/
+
+# Logs, coverage, and temporary files
+*.log
+logs/
+coverage/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+
+# Local screenshots and OS/editor files
+screenshots/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
