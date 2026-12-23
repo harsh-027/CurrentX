@@ -1,0 +1,110 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #f5f5f7;
+  --color-fg: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-surface: #ffffff;
+  --color-line: #d2d2d7;
+  --color-accent: #0066cc;
+  --color-ink: #000000;
+  --color-paper: #f5f5f7;
+  --color-band: #000000;
+  --color-band-fg: #f5f5f7;
+  --radius-tile: 1.5rem;
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --container-page: 72rem;
+}
+
+html.dark {
+  --color-bg: #000000;
+  --color-fg: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-surface: #1d1d1f;
+  --color-line: #333336;
+  --color-accent: #2997ff;
+  --color-band: #161617;
+  --color-band-fg: #f5f5f7;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.cx-display {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.cx-pretty {
+  text-wrap: pretty;
+}
+
+.cx-nav {
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.cx-hero-media {
+  aspect-ratio: 16 / 10;
+}
+
+.cx-media {
+  aspect-ratio: 16 / 10;
+}
+
+.cx-card-shadow {
+  box-shadow:
+    0 4px 10px rgb(0 0 0 / 0.05),
+    0 12px 24px rgb(0 0 0 / 0.07);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.user-slot span.font-medium {
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
