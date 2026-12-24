@@ -428,57 +428,53 @@ function HeaderSearch({ className = "" }: { className?: string }) {
 
 function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-line">
-      <div className="mx-auto grid max-w-page gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <p className="cx-display text-lg">CurrentX</p>
-          <p className="cx-pretty mt-3 max-w-xs text-sm text-muted">
-            A quiet place to read what is happening, then continue at the original publisher.
+    <footer className="mt-20 bg-surface text-fg">
+      <div className="cx-footer-grid mx-auto max-w-page border-x border-line">
+        <div className="cx-footer-cell min-h-64 p-6 sm:p-8 lg:col-span-2">
+          <p className="cx-display max-w-xl text-4xl uppercase leading-[0.94] sm:text-5xl lg:text-6xl">
+            News that helps you understand what is happening.
           </p>
         </div>
-        <div>
-          <p className="text-xs text-muted">Explore</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link to="/" search={{ country: "in" }} className="hover:underline">
-                Top Stories
-              </Link>
-            </li>
-            {CATEGORIES.map((item) => (
-              <li key={item.slug}>
-                <Link to="/category/$slug" params={{ slug: item.slug }} search={{ country: "in" }} className="hover:underline">
-                  {item.label}
-                </Link>
-              </li>
+        <div className="cx-footer-cell min-h-64 p-6 sm:p-8">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted">Explore</p>
+          <ul className="mt-8 space-y-3 text-sm">
+            <li><Link to="/" search={{ country: "in" }} className="hover:text-accent">Top stories</Link></li>
+            {CATEGORIES.slice(0, 3).map((item) => (
+              <li key={item.slug}><Link to="/category/$slug" params={{ slug: item.slug }} search={{ country: "in" }} className="hover:text-accent">{item.label}</Link></li>
             ))}
           </ul>
         </div>
-        <div>
-          <p className="text-xs text-muted">Library</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link to="/library" search={{ tab: "saved" }} className="hover:underline">
-                Saved stories
-              </Link>
-            </li>
-            <li>
-              <Link to="/library" search={{ tab: "history" }} className="hover:underline">
-                Reading history
-              </Link>
-            </li>
-            <li>
-              <Link to="/settings" className="hover:underline">
-                Settings
-              </Link>
-            </li>
+        <div className="cx-footer-cell min-h-64 p-6 sm:p-8">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted">Library</p>
+          <ul className="mt-8 space-y-3 text-sm">
+            <li><Link to="/library" search={{ tab: "saved" }} className="hover:text-accent">Saved stories</Link></li>
+            <li><Link to="/library" search={{ tab: "history" }} className="hover:text-accent">Reading history</Link></li>
+            <li><Link to="/settings" className="hover:text-accent">Settings</Link></li>
           </ul>
         </div>
+        <div className="cx-footer-cell min-h-52 p-6 sm:p-8 lg:col-span-2">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted">Subscribe</p>
+          <p className="mt-8 max-w-sm text-sm leading-6 text-muted">Sign in to save stories and keep your reading history synced.</p>
+          <Link to="/login" search={{ mode: "signin" }} className="mt-7 flex h-12 max-w-md items-center justify-between border-b border-line text-sm transition-colors hover:border-accent hover:text-accent">
+            <span>Sign in to CurrentX</span>
+            <span aria-hidden="true" className="px-3 text-2xl">→</span>
+          </Link>
+        </div>
+        <div className="cx-footer-cell min-h-52 p-6 sm:p-8 lg:col-span-2">
+          <p className="text-xs uppercase tracking-[0.14em] text-muted">About</p>
+          <p className="mt-8 max-w-2xl text-sm leading-6 text-muted">CurrentX is a quiet reader for publisher-led news. We bring important stories from trusted public feeds into one focused place, with clear summaries that help you decide what deserves a closer read.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">We keep the original newsroom at the center of every story, linking you back to the publisher so you can continue reading the full article at its source.</p>
+        </div>
       </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-page px-4 py-6 text-xs leading-5 text-muted">
-          Stories are publisher summaries from public feeds, not the full article. CurrentX does not rewrite them.
-          Copyright remains with the original newsrooms.
-        </p>
+      <div className="cx-footer-wordmark mx-auto max-w-page overflow-hidden border-x border-t border-line px-4 py-5 text-center text-[clamp(5rem,19vw,15rem)] font-semibold uppercase leading-[0.72] tracking-[-0.09em] text-fg sm:px-8 sm:py-8">
+        CurrentX
+      </div>
+      <div className="cx-footer-bottom mx-auto flex max-w-page flex-col gap-3 border-x border-t border-line px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>© {new Date().getFullYear()} CurrentX. Stories remain with their original publishers.</p>
+        <div className="flex gap-5">
+          <a href="#content" className="hover:text-fg">Back to top</a>
+          <Link to="/settings" className="hover:text-fg">Settings</Link>
+        </div>
       </div>
     </footer>
   );

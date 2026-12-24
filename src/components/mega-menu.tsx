@@ -59,7 +59,7 @@ export function MegaMenu({ label, description, columns, publishers, featured, pu
         {featured ? (
           <a href={articleHref(featured)} className="group block h-full">
             {featured.imageUrl ? (
-              <img src={featured.imageUrl} alt="" className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              <img src={featured.imageUrl} alt="" className="block aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             ) : (
               <div className="aspect-[16/9] bg-line" />
             )}

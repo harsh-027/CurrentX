@@ -32,7 +32,7 @@ function Media({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={cn("h-full w-full object-cover", className)}
+      className={cn("cx-media-image block h-full w-full object-cover", className)}
     />
   );
 }
@@ -77,7 +77,7 @@ export function StoryTile({ article, showSave = true }: { article: Article; show
         params={{ id: article.id }}
         className="block rounded-tile focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        {article.imageUrl ? <div className="cx-card-shadow cx-media aspect-[16/9] max-h-44 overflow-hidden rounded-tile bg-ink"><Media article={article} className="transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none" /></div> : null}
+        {article.imageUrl ? <div className="cx-card-shadow cx-media aspect-[16/9] max-h-44 overflow-hidden rounded-tile bg-transparent"><Media article={article} className="transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none" /></div> : null}
         <div className={article.imageUrl ? "pt-3" : "rounded-card border border-line bg-surface p-4"}>
           <h3 className="cx-display text-xl leading-tight">{article.title}</h3>
           {article.description ? <p className="cx-pretty mt-2 line-clamp-2 text-sm text-muted">{article.description}</p> : null}
@@ -92,7 +92,7 @@ export function StoryTile({ article, showSave = true }: { article: Article; show
 export function StoryRow({ article, dark = false }: { article: Article; dark?: boolean }) {
   return (
     <article className={article.imageUrl ? "grid min-w-0 grid-cols-[6.5rem_1fr] gap-3 sm:grid-cols-[8rem_1fr]" : "min-w-0 rounded-card border border-line bg-bg p-4"}>
-      {article.imageUrl ? <Link to="/article/$id" params={{ id: article.id }} className="cx-card-shadow cx-media aspect-[4/3] overflow-hidden rounded-card bg-ink"><Media article={article} /></Link> : null}
+      {article.imageUrl ? <Link to="/article/$id" params={{ id: article.id }} className="cx-card-shadow cx-media block aspect-[4/3] overflow-hidden rounded-card bg-transparent"><Media article={article} /></Link> : null}
       <div className="min-w-0">
         <Meta article={article} tone={dark ? "dark" : "light"} />
         <h3 className="cx-display mt-1 text-lg">

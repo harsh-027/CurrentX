@@ -89,14 +89,16 @@ function Figure({ article }: { article: NonNullable<ReturnType<typeof Route.useL
     );
   }
   return (
-    <img
-      src={article.imageUrl}
-      alt=""
-      width={1600}
-      height={1000}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className="cx-card-shadow cx-hero-media mt-8 max-h-[18rem] w-full rounded-tile object-cover sm:max-h-[26rem]"
-    />
+    <div className="cx-card-shadow cx-hero-media mt-8 max-h-[18rem] overflow-hidden rounded-tile bg-transparent sm:max-h-[26rem]">
+      <img
+        src={article.imageUrl}
+        alt=""
+        width={1600}
+        height={1000}
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className="cx-media-image block h-full w-full object-cover"
+      />
+    </div>
   );
 }
